@@ -16,5 +16,9 @@ jobs:
           java-version: '17'
           distribution: 'adopt'
           cache: 'maven'
+      - name: Install Maven
+        # act の ubuntu イメージには mvn が入っていない
+        # (setup-java は JDK のみ)。apt で足すのが既定パターン。
+        run: sudo apt-get update && sudo apt-get install --yes maven
       - name: run test
         run: mvn -B test
