@@ -9,6 +9,9 @@ on:
 
 jobs:
   build:
+    # Maven Central への deploy は GPG 秘密鍵が必須。Forgejo 側に
+    # MAVEN_GPG_PRIVATE_KEY が無い場合は実行しない (GitHub 側では動く)。
+    if: secrets.MAVEN_GPG_PRIVATE_KEY != ''
     runs-on: ubuntu-latest
 
     steps:
